@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: oidc-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: oauthuser
+      POSTGRES_PASSWORD: oauthpass
+      POSTGRES_DB: oauthdb
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+    networks:
+      - shared_network
+    restart: unless-stopped
+
+networks:
+  shared_network:
+    driver: bridge
